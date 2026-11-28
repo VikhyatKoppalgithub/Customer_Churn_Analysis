@@ -59,7 +59,6 @@ Churn rate, retention rate, churn by plan type and by state, ARPU, average tenur
 | `churn_analysis.ipynb` | Full analysis notebook |
 | `customer_churn.db` | SQLite database |
 | `customer_churn_data_raw.xlsx` | Raw source data |
-| `Data Analytics Project -Churn Analysis Report.pdf` | Summary slides |
 | `churn_analysis python script.pdf` | PDF export of the notebook |
 
 ## Run it
