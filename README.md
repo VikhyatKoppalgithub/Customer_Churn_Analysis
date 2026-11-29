@@ -8,7 +8,7 @@ In a crowded streaming market, keeping subscribers matters more than acquiring t
 
 ## Tech stack
 
-- **Python:** pandas, numpy, matplotlib, seaborn
+- **Python:** pandas, numpy, matplotlib, seaborn, scikit-learn
 - **SQL:** SQLite, queried from Python with `sqlite3`
 - **Excel:** raw source data
 
@@ -30,6 +30,7 @@ The `customer_churn` database has three tables, joined on `customerid`:
 4. Run exploratory analysis with group-bys and pivot tables
 5. Visualise the results with matplotlib and seaborn
 6. Turn the findings into insights and action items
+7. Build a churn prediction model (see below)
 
 ## Key metrics
 
@@ -44,6 +45,18 @@ Churn rate, retention rate, churn by plan type and by state, ARPU, average tenur
 - Average tenure is 1,451 days, and ARPU is Rs 18.8.
 - Churn costs about **18% of revenue** and Rs 2,047 in lost CLTV.
 
+## Churn prediction model
+
+The notebook's section 5 adds a logistic regression model that predicts churn from information known before a customer cancels.
+
+- **Avoiding leakage:** columns that reveal the outcome are excluded, namely cancellation date and reason, tenure measured to cancellation, and CLTV. The existing `churn_score` is used as a benchmark rather than a feature.
+- **Validation:** leave-one-out cross-validation, because the dataset has only 21 customers.
+- **Results:** ROC AUC of 1.0, with all 6 churners caught and 1 false alarm. Without complaint data, plan, contract and sign-up details alone still reach an AUC of 0.84.
+- **Main drivers:** complaint history and escalations (every churner complained 0 to 39 days before cancelling), monthly contracts and referral sign-ups.
+- **Use:** active customers are ranked by predicted churn probability, so the retention team knows whom to contact first.
+
+With this little data the scores are optimistic. Treat the model as a demonstration of the method until it is validated on a larger dataset.
+
 ## Recommendations
 
 - Find out what happened in Karnataka in September, such as price changes, complaints or technical issues.
@@ -51,6 +64,7 @@ Churn rate, retention rate, churn by plan type and by state, ARPU, average tenur
 - Watch competitor activity in the regions where customers are leaving.
 - Give priority to high and medium churn-risk customers by LTV, and contact them early by email, SMS or phone.
 - Encourage customers to move from monthly to annual contracts.
+- Send every new complaint, especially escalated ones, to a retention workflow within two weeks.
 
 ## Repository contents
 
@@ -63,7 +77,7 @@ Churn rate, retention rate, churn by plan type and by state, ARPU, average tenur
 ## Run it
 
 ```bash
-pip install pandas numpy matplotlib seaborn openpyxl
+pip install pandas numpy matplotlib seaborn scikit-learn openpyxl
 jupyter notebook churn_analysis.ipynb
 ```
 
