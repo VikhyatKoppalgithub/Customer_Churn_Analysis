@@ -42,8 +42,8 @@ Churn rate, retention rate, churn by plan type and by state, ARPU, average tenur
 - **Monthly-contract customers churn at 55.6%**, against 8.3% for annual contracts, which is 6.7 times higher.
 - Most churn comes from the Basic plan, so the impact on revenue is limited.
 - Churn peaked in **September 2024**, and **Karnataka** is the most affected state.
-- Average tenure is 1,451 days, and ARPU is Rs 18.8.
-- Churn costs about **18% of revenue** and Rs 2,047 in lost CLTV.
+- Average tenure is 1,451 days, and ARPU is $18.8.
+- Churn costs about **18% of revenue** and $2,047 in lost CLTV.
 
 ## Churn prediction model
 
